@@ -79,7 +79,6 @@ if (
 ) {
   console.error("Chatbot: не удалось найти необходимые DOM-элементы");
 } else {
-  const w = windowEl;
   const btn = buttonEl;
   const close = closeEl;
   const msgs = messagesEl;
@@ -98,18 +97,26 @@ if (
   // 5. ОТКРЫТИЕ И ЗАКРЫТИЕ ОКНА ЧАТА
   // =====================================================
 
-  btn.addEventListener("click", () => {
-    w.style.display = w.style.display === "flex" ? "none" : "flex";
+  // Обработчик открытия окна чата.
 
-    if (w.style.display === "flex") {
-      input.focus();
-    }
+  btn.addEventListener("click", () => {
+    widget.classList.add("is-open");
+
+    btn.setAttribute("aria-expanded", "true");
+
+    input.focus();
   });
 
   // Обработчик закрытия окна.
 
   close.addEventListener("click", () => {
-    w.style.display = "none";
+    widget.classList.remove("is-open");
+
+    btn.setAttribute("aria-expanded", "false");
+
+    // Возвращаем фокус на кнопку открытия чата.
+
+    btn.focus();
   });
 
   // =====================================================
