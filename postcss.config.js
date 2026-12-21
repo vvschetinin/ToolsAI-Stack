@@ -1,31 +1,23 @@
-// postcss.config.js
+import purgecss from "@fullhuman/postcss-purgecss";
+import autoprefixer from "autoprefixer";
+import cssnano from "cssnano";
 
-import autoprefixer from 'autoprefixer';
-import cssnano from 'cssnano';
-// Возвращаемся к вашему первоначальному импорту, так как он более корректен для ESM.
-// Иногда пакет экспортирует себя как объект { default: [функция] }
-import purgecss from '@fullhuman/postcss-purgecss';
-
-// Небольшая проверка, чтобы убедиться, что мы используем именно функцию.
-// Это защищает от различий в экспорте между версиями пакета.
 const purgeCSSPlugin = purgecss.default || purgecss;
 
 export default (ctx) => ({
   plugins: [
     autoprefixer(),
-    ctx.env === 'production' ? cssnano({ preset: 'default' }) : false,
-    ctx.env === 'production'
-      ? // Теперь вызываем purgeCSSPlugin, который точно является функцией
-        purgeCSSPlugin({
-          content: [
-            './**/*.html',
-            './src/**/*.{vue,js,ts,jsx,tsx}',
-          ],
+    // ИСПРАВЛЕНИЕ: убираем { preset: 'default' }, оставляем пустой вызов или пустой объект
+    ctx.env === "production" ? cssnano({}) : false,
+
+    ctx.env === "production"
+      ? purgeCSSPlugin({
+          content: ["./**/*.html", "./src/**/*.{vue,js,ts,jsx,tsx}"],
           safelist: {
             standard: [/-(leave|enter|appear)(|-(to|from|active))$/],
             deep: [/-(leave|enter|appear)(|-(to|from|active))$/],
           },
-          defaultExtractor: content => content.match(/[\w-/:%]+(?<!:)/g) || [],
+          defaultExtractor: (content) => content.match(/[\w-/:%]+(?<!:)/g) || [],
         })
       : false,
   ],
