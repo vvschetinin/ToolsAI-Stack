@@ -118,6 +118,24 @@
   }
 }
 
+.h3-banner {
+  color: #000;
+  font-weight: 400;
+  font-size: 24px;
+  @include index.minMedia(550px) {
+    font-size: 1.7rem;
+  }
+  @include index.minMedia(800px) {
+    font-size: 1.75rem;
+  }
+  @include index.minMedia(1400px) {
+    font-size: 1.85rem;
+  }
+  @media (max-height: 450px) and (orientation: landscape) {
+    font-size: 24px;
+  }
+}
+
 // ====================== Subtitle =========================
 
 .h-subtitle {

@@ -1,0 +1,103 @@
+@use "@scss/abstract/index";
+
+.form-banner {
+  p {
+    color: #333;
+    line-height: 1.43;
+    margin-bottom: 50px;
+    margin-bottom: 3.125rem;
+    font-size: 1.15rem;
+    margin-bottom: 0;
+    @include index.minMedia(550px) {
+      font-size: 1.25rem;
+    }
+    @include index.minMedia(800px) {
+      font-size: calc(24px + 0 * ((100vw - 600px) / 1080));
+    }
+    span {
+      display: block;
+    }
+    & + p {
+      margin-top: 0.5rem;
+      @include index.minMedia(550px) {
+        margin-top: 1rem;
+      }
+    }
+    &.p-connect {
+      font-weight: 400;
+    }
+  }
+  .banner-contact {
+    color: #333;
+    font-size: 1.15rem;
+    margin-top: 1rem;
+    padding-left: 0;
+    @include index.minMedia(550px) {
+      font-size: 1.25rem;
+      padding-left: 1rem;
+    }
+    @include index.minMedia(800px) {
+      font-size: calc(24px + 0 * ((100vw - 600px) / 1080));
+    }
+    @include index.minMedia(550px) {
+      margin-top: 1rem;
+    }
+    li {
+      span {
+        display: block;
+        padding-left: 20px;
+      }
+    }
+    & + li {
+      margin-top: 0.5rem;
+    }
+    .banner-contact {
+      display: flex;
+      padding-left: 0;
+      margin-top: 0.5rem;
+      .svg-wrap {
+        padding-top: 7px;
+      }
+    }
+    svg {
+      height: 25px;
+    }
+  }
+  .privacy-link {
+    display: inline-block;
+    position: relative;
+    font-weight: 400;
+    font-style: italic;
+    transition: all 0.4s cubic-bezier(0.16, 0.43, 0, 1);
+    &::before {
+      content: "";
+      position: absolute;
+      background-color: #111;
+      height: 1px;
+      width: 100%;
+      left: 0;
+      bottom: 2px;
+    }
+    &:hover {
+      &::before {
+        height: 0px;
+      }
+    }
+  }
+
+  // Icons Color
+  /* Базовый цвет для всех иконок */
+  .banner-contact .icon-fill {
+    fill: #050029;
+    transition: fill 0.3s ease;
+  }
+  /* Опционально: цвет иконок при наведении на всю ссылку (например, синий или ваш акцентный цвет) */
+  .banner-contact a:hover .icon-fill {
+    fill: #2b59c3;
+  }
+  /* Опционально: изменение цвета текста при наведении для синхронизации с иконкой */
+  .banner-contact a:hover span {
+    color: #2b59c3;
+    transition: color 0.3s ease;
+  }
+}
