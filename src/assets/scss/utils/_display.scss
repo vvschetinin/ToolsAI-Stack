@@ -25,6 +25,9 @@ $styles: (
   ".grid": (
     display: grid,
   ),
+  ".width-none": (
+    max-width: none,
+  ),
 );
 
 @include index.generate_styles($styles);

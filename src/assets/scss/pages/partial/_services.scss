@@ -16,7 +16,16 @@
       .find-btn {
         border: 2px solid #fff;
         color: #fff;
-        margin-top: auto;
+        // margin-top: auto;     // Прижимает вниз кнопку блока при наведении
+      }
+      .toggle-btn {
+        cursor: pointer;
+        display: inline-block;
+        color: #fff;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        &:hover {
+          opacity: 0.8;
+        }
       }
       .services-banner {
         &:before {
@@ -78,10 +87,10 @@
       height: auto;
     }
     p {
-      font-size: 0.9rem;
+      font-size: 1rem;
       line-height: 1.7;
       @include index.minMedia(550px) {
-        font-size: 16px;
+        font-size: 17px;
       }
     }
   }
@@ -214,4 +223,37 @@
   p + p {
     margin-top: 0;
   }
+}
+
+.services-prev .content {
+  overflow: hidden;
+  position: relative;
+  /* Плавный переход только для высоты */
+  transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* При разворачивании маска снимается полностью */
+.services-prev .content.is-expanded {
+  -webkit-mask-image: none !important;
+  mask-image: none !important;
+}
+
+/* Базовое состояние подсказки — скрыта */
+.find-btn.openbot .addbot {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  /* Плавный переход для высоты и прозрачности */
+  transition:
+    max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 0.3s ease;
+  /* Чтобы margin-top не "выталкивал" блок, когда он скрыт */
+  margin-top: 0;
+}
+
+/* Активное состояние — раскрыта */
+.find-btn.openbot.is-open .addbot {
+  /* margin-top возвращается только в открытом состоянии */
+  margin-top: 0.5rem; /* эквивалент вашего .mt-05 */
+  opacity: 1;
 }

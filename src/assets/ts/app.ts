@@ -1,3 +1,4 @@
+import "@/assets/ts/components/cases/democases";
 import "@/assets/ts/components/cookie/main";
 import "@/assets/ts/components/equalizer/equalizer";
 import "@/assets/ts/components/formsend/formsend";
