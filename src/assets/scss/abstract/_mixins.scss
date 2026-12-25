@@ -1,6 +1,7 @@
 @use "sass:math";
-@use "sass:map"; // Explicitly import map module
-@use "variables" as vars; // Import variables to use within mixins
+@use "sass:map";
+@use "sass:list"; // Добавляем для безопасной работы со списками
+@use "variables" as vars;
 
 @mixin media($max-width) {
   @media screen and (max-width: $max-width) {
@@ -14,7 +15,6 @@
   }
 }
 
-//  Горизонтальная ориентация
 @mixin mobileLandscape($max-height: 450px) {
   @media screen and (max-height: $max-height) and (orientation: landscape) {
     @content;
@@ -27,20 +27,36 @@
 }
 
 @mixin generate_styles($styles) {
+  // 1. Генерация базовых классов
   @each $class_name, $style_names in $styles {
     #{$class_name} {
       @each $style_name, $style_value in $style_names {
-        #{$style_name}: #{$style_value};
+        // Проверяем, является ли значение списком из 2 элементов, где второй - '!important'
+        @if list.length($style_value) == 2 and list.nth($style_value, 2) == "!important" {
+          $real_value: list.nth($style_value, 1);
+          #{$style_name}: $real_value !important;
+        } @else {
+          // Обычный вывод
+          #{$style_name}: #{$style_value};
+        }
       }
     }
   }
+
+  // 2. Генерация адаптивных классов (с брейкпоинтами)
   @each $bp, $val in vars.$grid-breakpoints {
     @if $bp != "xs" {
       @each $class_name, $style_names in $styles {
         #{$class_name}--#{$bp} {
           @include minMedia($val) {
             @each $style_name, $style_value in $style_names {
-              #{$style_name}: #{$style_value};
+              // Та же самая проверка для медиа-запросов
+              @if list.length($style_value) == 2 and list.nth($style_value, 2) == "!important" {
+                $real_value: list.nth($style_value, 1);
+                #{$style_name}: $real_value !important;
+              } @else {
+                #{$style_name}: #{$style_value};
+              }
             }
           }
         }

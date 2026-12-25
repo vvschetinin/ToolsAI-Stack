@@ -1,0 +1,33 @@
+@use "@scss/abstract/index";
+
+$styles: (
+  // --- Обычные классы (без изменений) ---
+  ".m-auto": (
+    margin: 0 auto,
+  ),
+  ".mt-1": (
+    margin-top: 1rem,
+  ),
+
+  // --- Классы с !important (добавляем кавычки вокруг '!important') ---
+  ".mt-0-imp": (
+    margin-top: (
+      0,
+      "!important",
+    ),
+  ),
+  ".mb-0-imp": (
+    margin-bottom: (
+      0,
+      "!important",
+    ),
+  ),
+  ".mb-1-imp": (
+    margin-bottom: (
+      1rem,
+      "!important",
+    ),
+  ),
+);
+
+@include index.generate_styles($styles);
